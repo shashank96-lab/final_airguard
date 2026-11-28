@@ -1,0 +1,5 @@
+services:
+  - type: web
+    name: airguard-ai
+    runtime: docker
+    plan: free        # no credit card needed; no persistent disk (data is re-seeded on each start)

@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AirGuard — Know the air before you breathe it</title>
+<link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#0e7c66">
+<link rel="icon" type="image/svg+xml" href="/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f2ea;--card:#fffdf8;--ink:#14201b;--mu:#5c6a63;--bd:#e3ddd0;--ac:#0e7c66;--ac2:#c9892b;--on:#fff;--inp:#fff;
+--serif:"Fraunces",Georgia,"Times New Roman",serif;--sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1411;--card:#13201b;--ink:#e8f0ec;--mu:#97a89f;--bd:#233029;--ac:#3fd1b0;--ac2:#e8b04a;--on:#062a22;--inp:#0b1411}}
+*{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.65 var(--sans);font-feature-settings:"cv11","ss01";-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.02em;line-height:1.08;margin:0;font-optical-sizing:auto;text-wrap:balance}
+h1{font-size:clamp(2.6rem,7vw,5rem)}h2,.h2{font-size:clamp(1.9rem,4.4vw,3rem)}h3{font-size:1.35rem;line-height:1.2}
+p{margin:0;max-width:62ch;text-wrap:pretty}.lead{font-size:1.15rem;color:var(--mu);margin-top:14px}
+.eyebrow{font:600 .72rem/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--ac);margin:0 0 14px}
+.num{font-variant-numeric:tabular-nums lining-nums}small,.mu{color:var(--mu)}small{font-size:.82rem}
+.nav{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:6px 18px;flex-wrap:wrap;padding:10px 20px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--bd)}
+.brand{font:600 1.3rem var(--serif);letter-spacing:-.02em;color:var(--ink);text-decoration:none}.brand b{color:var(--ac);font-weight:600}
+.burger{background:none;border:1px solid var(--bd);color:var(--ink);padding:7px 10px;border-radius:10px;display:flex;gap:8px;align-items:center;font:500 .85rem var(--sans)}
+.burger i{display:block;width:16px;height:2px;background:currentColor;box-shadow:0 5px 0 currentColor,0 -5px 0 currentColor;margin:5px 0}
+.links{display:flex;gap:2px;overflow-x:auto;flex:1;scrollbar-width:none}.links a{padding:8px 12px;border-radius:99px;color:var(--mu);text-decoration:none;font:500 .9rem var(--sans);white-space:nowrap}
+.links a:hover{color:var(--ink)}.links a.on{background:var(--ink);color:var(--bg)}
+.area{display:flex;align-items:center;gap:8px;font-size:.82rem;color:var(--mu)}.area select{width:auto;padding:7px 10px}
+.wrap{max-width:1120px;margin:auto;padding:44px 20px 80px}.page[hidden]{display:none}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:22px}
+.grid2{display:grid;gap:16px;grid-template-columns:1fr 1fr;margin-top:18px}.grid3{display:grid;gap:16px;grid-template-columns:repeat(3,1fr);margin-top:16px}
+@media(max-width:860px){.grid2,.grid3{grid-template-columns:1fr}}
+label{display:block;font:500 .78rem var(--sans);color:var(--mu);margin-bottom:5px;letter-spacing:.02em}
+input,select{width:100%;padding:10px 12px;border:1px solid var(--bd);border-radius:12px;background:var(--inp);color:var(--ink);font:inherit}
+input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+button{background:var(--ac);color:var(--on);border:0;border-radius:12px;padding:11px 18px;font:600 .92rem var(--sans);cursor:pointer}
+button.s{background:transparent;color:var(--ac);border:1px solid var(--ac)}.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.g{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(110px,1fr))}
+.hero{position:relative;overflow:hidden;padding:clamp(64px,12vw,140px) 0 60px}.hero .wrap{padding-top:0;padding-bottom:0;position:relative;z-index:1}
+.hero h1 em{font-style:italic;color:var(--ac)}.orb{position:absolute;border-radius:50%;filter:blur(50px);opacity:.5;animation:drift 18s ease-in-out infinite alternate}
+.o1{width:380px;height:380px;background:var(--ac);right:-80px;top:-60px;opacity:.28}.o2{width:260px;height:260px;background:var(--ac2);right:22%;top:140px;animation-delay:-6s;opacity:.25}
+@keyframes drift{to{transform:translate(-40px,50px) scale(1.12)}}@media(prefers-reduced-motion:reduce){.orb{animation:none}}
+.feat a{display:block;text-decoration:none;color:inherit;height:100%}.feat .card{height:100%;transition:transform .2s,border-color .2s}.feat .card:hover{transform:translateY(-3px);border-color:var(--ac)}
+.feat .ic{font-size:1.7rem}.feat h3{margin:10px 0 6px}.feat p{color:var(--mu);font-size:.95rem}
+.big{font:500 clamp(3rem,8vw,4.6rem)/1 var(--serif);letter-spacing:-.03em}.pill{display:inline-block;padding:4px 12px;border-radius:99px;color:#fff;font:600 .8rem var(--sans)}
+.bar{height:7px;border-radius:5px;background:var(--bd);overflow:hidden;margin:3px 0 9px}.bar i{display:block;height:100%}.gl{display:flex;justify-content:space-between;font-size:.8rem}
+.alert{padding:12px 14px;border-radius:12px;margin-top:12px;font-weight:600;font-size:.94rem;color:#fff}ul{padding-left:18px;margin:8px 0}
+.box h3{display:flex;gap:10px;align-items:center}.box .v{font:500 1.7rem/1.15 var(--serif);margin:12px 0 6px}.tag{display:inline-block;border:1px solid var(--bd);border-radius:99px;padding:2px 10px;font-size:.75rem;color:var(--mu);margin:2px 4px 2px 0}
+.seg{display:flex;gap:4px;margin:12px 0}.seg i{flex:1;height:8px;border-radius:4px;background:var(--bd)}
+.streak{display:flex;align-items:baseline;gap:10px}.streak b{font:500 3.4rem/1 var(--serif)}.dots{display:flex;gap:6px;margin:10px 0}.dots i{width:22px;height:22px;border-radius:50%;border:2px solid var(--bd)}.dots i.on{background:var(--ac2);border-color:var(--ac2)}
+table{border-collapse:collapse;width:100%;font-size:.88rem}th{font:600 .72rem var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--mu);text-align:left}th,td{padding:9px 6px;border-bottom:1px solid var(--bd);white-space:nowrap}.sc{overflow-x:auto}
+svg text.ax{font:11px var(--sans);fill:var(--mu)}.empty{text-align:center;padding:30px 10px}.empty p{margin:10px auto 16px;color:var(--mu)}
+.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin-top:16px}.day{border:1px solid var(--bd);border-radius:14px;padding:12px}.day b{font:500 1.6rem var(--serif);display:block}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.kpi b{display:block;font:500 2.2rem/1.1 var(--serif)}
+#chat{display:flex;flex-direction:column;height:min(560px,68vh);padding:0}#msgs{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:10px}
+.m{padding:10px 14px;border-radius:16px;max-width:82%;white-space:pre-wrap}.m.u{align-self:flex-end;background:var(--ac);color:var(--on)}.m.a{align-self:flex-start;background:var(--bg);border:1px solid var(--bd)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;padding:0 18px 12px}.chips button{font-size:.8rem;padding:6px 12px}.cf{display:flex;gap:8px;padding:14px;border-top:1px solid var(--bd)}
+.tabs{display:flex;gap:6px;margin-bottom:16px}.tabs button{background:transparent;color:var(--mu);border:1px solid var(--bd)}.tabs button.on{background:var(--ink);color:var(--bg)}
+#veil{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:40;display:none}#veil.on{display:block}
+#drawer{position:fixed;top:0;left:0;bottom:0;width:min(420px,92vw);background:var(--card);z-index:50;transform:translateX(-102%);transition:transform .3s;overflow-y:auto;padding:24px;border-right:1px solid var(--bd)}#drawer.on{transform:none}
+.rl{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--bd);font-size:.92rem}.rl i{width:14px;height:14px;border-radius:4px}.rl span:last-child{margin-left:auto;color:var(--mu)}
+#pop{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.45);padding:20px}#pop.on{display:flex}
+#pop .card{max-width:400px;width:100%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.35)}.ring{position:relative;width:84px;height:84px;margin:14px auto}.ring svg{transform:rotate(-90deg)}.ring b{position:absolute;inset:0;display:grid;place-items:center;font:500 1.5rem var(--serif)}
+#toasts{position:fixed;left:16px;bottom:16px;z-index:45;display:flex;flex-direction:column;gap:8px;max-width:min(360px,calc(100vw - 32px))}.toast{background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:14px;font-size:.9rem;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+footer{text-align:center;color:var(--mu);font-size:.8rem;padding:0 20px 36px}
+</style></head><body>
+<header class="nav">
+ <button class="burger" onclick="drawer(true)" aria-label="Open air quality rules"><i></i>Rules</button>
+ <a class="brand" href="#home">Air<b>Guard</b></a>
+ <nav class="links" aria-label="Main">
+  <a href="#home" data-p="home">Home</a><a href="#air" data-p="air">Air Quality</a><a href="#forecast" data-p="forecast">Forecast</a><a href="#analytics" data-p="analytics">Analytics</a><a href="#assistant" data-p="assistant">AI Assistant</a><a href="#login" data-p="login" id="loginLink">Login</a>
+ </nav>
+ <label class="area">Area<select id="area" onchange="setArea(this.value)"><option value="rural">Rural</option><option value="urban">Urban</option><option value="industrial">Industrial</option><option value="residential">Residential</option><option value="commercial">Commercial</option></select></label>
+</header>
+<main>
+<section class="page" id="p-home"><div class="hero"><div class="orb o1"></div><div class="orb o2"></div><div class="wrap">
+ <p class="eyebrow">Industrial air intelligence</p><h1>Know the air<br>before you <em>breathe</em> it.</h1>
+ <p class="lead">Enter what an industry releases into the air. AirGuard compares it with clean, non-polluting industries, tells you how hazardous it is, how far it reaches, and what to do about it.</p>
+ <div class="row"><a href="#air"><button>Check air quality</button></a><a href="#forecast"><button class="s">See the forecast</button></a></div></div></div>
+ <div class="wrap" style="padding-top:20px"><p class="eyebrow">Everything in one place</p><h2 class="h2" style="max-width:16ch">From a reading to a decision.</h2>
+ <div class="grid3 feat" style="margin-top:28px">
+  <a href="#air"><div class="card"><div class="ic">🌫️</div><h3>Air Quality</h3><p>Hazard percentage, danger radius and a clear instruction, tuned to your area type.</p></div></a>
+  <a href="#forecast"><div class="card"><div class="ic">📈</div><h3>Forecast</h3><p>The next seven days, projected from your previous results.</p></div></a>
+  <a href="#analytics"><div class="card"><div class="ic">📊</div><h3>Analytics</h3><p>Your saved history, trends and which gas drives the hazard.</p></div></a>
+  <a href="#assistant"><div class="card"><div class="ic">💬</div><h3>AI Assistant</h3><p>Ask why the air is bad and what to cut first.</p></div></a>
+  <a href="#air"><div class="card"><div class="ic">😷</div><h3>Mask &amp; outdoor time</h3><p>Which mask to wear and how long you can stay outside.</p></div></a>
+  <a href="#air"><div class="card"><div class="ic">🌱</div><h3>Green streak</h3><p>Your daily streak and the green cover your area needs.</p></div></a>
+ </div></div></section>
+
+<section class="page" id="p-air" hidden><div class="wrap">
+ <p class="eyebrow">Air quality</p><h2 class="h2">Analyse an industry’s air</h2><p class="lead">Enter each gas as a percentage composition of the air. The area type in the header adjusts how strict the result is.</p>
+ <div class="grid2"><div class="card"><h3>Emissions input</h3><div class="g" id="inputs" style="margin-top:16px"></div>
+  <div class="row"><button onclick="run(true)">Analyse air</button><button class="s" onclick="demo()">Load demo industry</button></div></div>
+  <div class="card" id="result"><h3>Result</h3><p class="mu" style="margin-top:10px">Press “Analyse air” to see the hazard percentage.</p></div></div>
+ <div class="grid2"><div class="card"><h3>Danger radius</h3><div id="map" style="text-align:center;margin-top:10px"></div><div id="legend" style="font-size:.8rem"></div></div>
+  <div class="card"><h3>Instructions</h3><div id="advice" class="mu" style="margin-top:10px">Waiting for analysis…</div></div></div>
+ <div class="grid3">
+  <div class="card box"><h3>😷 Mask</h3><div id="mask" class="mu" style="margin-top:10px">Analyse the air to get a mask recommendation.</div></div>
+  <div class="card box"><h3>⏱ Time outside</h3><div id="time" class="mu" style="margin-top:10px">Analyse the air to see how long you can stay outside.</div></div>
+  <div class="card box"><h3>🌱 Green streak</h3><div id="green" style="margin-top:10px"></div></div></div>
+</div></section>
+
+<section class="page" id="p-forecast" hidden><div class="wrap"><p class="eyebrow">Forecast</p><h2 class="h2">The next seven days</h2>
+ <p class="lead">Projected from the trend in your previous results, day by day.</p><div class="card" id="fc" style="margin-top:22px"></div></div></section>
+
+<section class="page" id="p-analytics" hidden><div class="wrap"><p class="eyebrow">Analytics</p><h2 class="h2">Your air history</h2>
+ <p class="lead">Every analysis you run is saved here.</p><div id="an" style="margin-top:22px"></div></div></section>
+
+<section class="page" id="p-assistant" hidden><div class="wrap"><p class="eyebrow">AI assistant</p><h2 class="h2">Ask about your air</h2>
+ <p class="lead">It answers using your latest analysis and selected area.</p>
+ <div class="card" id="chat" style="margin-top:22px"><div id="msgs"></div>
+  <div class="chips"><button class="s" onclick="ask('Why is the hazard high?')">Why is it high?</button><button class="s" onclick="ask('What should I reduce first?')">What to reduce?</button><button class="s" onclick="ask('Can people live nearby?')">Safe to live nearby?</button><button class="s" onclick="ask('Should the industry be closed?')">Close the industry?</button></div>
+  <div class="cf"><input id="cin" placeholder="Ask a question…" maxlength="500" onkeydown="if(event.key==='Enter')ask()"><button onclick="ask()">Send</button></div></div></div></section>
+
+<section class="page" id="p-login" hidden><div class="wrap" style="max-width:460px"><p class="eyebrow">Account</p><h2 class="h2" id="lt">Welcome back</h2>
+ <p class="lead">Sign in to keep your history on every device.</p>
+ <div class="card" style="margin-top:22px"><div class="tabs"><button id="t-in" class="on" onclick="authMode('in')">Sign in</button><button id="t-up" onclick="authMode('up')">Create account</button></div>
+  <div style="display:grid;gap:12px"><div><label for="lu">Username</label><input id="lu" autocomplete="username"></div><div><label for="lp">Password</label><input id="lp" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter')auth()"></div>
+  <button id="lb" onclick="auth()">Sign in</button><small id="le" style="color:#dc2626"></small></div></div></div></section>
+</main>
+<footer>AirGuard · guidance only, not a substitute for certified environmental or medical advice.</footer>
+
+<div id="veil" onclick="drawer(false)"></div>
+<aside id="drawer" aria-label="Air quality rules"><div style="display:flex;justify-content:space-between;align-items:start"><div><p class="eyebrow">Air quality rules</p><h3>How the levels work</h3></div><button class="s" onclick="drawer(false)">Close</button></div>
+ <div id="rules" style="margin-top:14px"></div></aside>
+<div id="pop"><div class="card" role="dialog" aria-live="polite"><h3 id="pt"></h3><p class="mu" id="px" style="margin:10px auto 0"></p><div class="ring"><svg width="84" height="84"><circle cx="42" cy="42" r="38" fill="none" stroke="var(--bd)" stroke-width="5"/><circle id="pr" cx="42" cy="42" r="38" fill="none" stroke="var(--ac)" stroke-width="5" stroke-linecap="round" stroke-dasharray="239"/></svg><b id="pn" class="num"></b></div><div class="row" id="pb" style="justify-content:center;margin-top:6px"></div></div></div>
+<div id="toasts"></div>
+
+<script>
+const GASES=['co2','no2','so2','hg','co'],LABEL={co2:'CO₂',no2:'NO₂',so2:'SO₂',hg:'Hg',co:'CO'};
+const GBASE={rural:15,urban:25,industrial:30,residential:20,commercial:20};
+const S={levels:[],cfg:{},area:'urban',cur:null,hist:[],user:null,token:null};
+const $=id=>document.getElementById(id);
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+let guest=store.get('gid');if(!guest){guest=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():String(Math.random()).slice(2)+Date.now();store.set('gid',guest)}
+S.token=store.get('token');S.user=store.get('user');S.area=store.get('area')||'urban';
+async function api(p,o={}){const h={'Content-Type':'application/json','x-guest':guest};if(S.token)h['x-token']=S.token;const r=await fetch(p,{...o,headers:h});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||'Request failed');return d}
+const f=v=>v===0?'0':(Math.abs(v)<1e-4?v.toExponential(2):+v.toPrecision(3));
+const lvIdx=h=>{let j=0;S.levels.forEach((l,i)=>{if(h>=l[1])j=i});return j},lvCol=h=>S.levels[lvIdx(h)][2],avg=a=>a.reduce((x,y)=>x+y,0)/(a.length||1);
+const dk=d=>{const x=new Date(d);return x.getFullYear()+'-'+x.getMonth()+'-'+x.getDate()},fd=d=>new Date(d).toLocaleDateString(undefined,{day:'numeric',month:'short'});
+
+/* ---------- router ---------- */
+const PAGES=['home','air','forecast','analytics','assistant','login'];
+function route(){let p=(location.hash||'#home').slice(1);if(!PAGES.includes(p))p='home';PAGES.forEach(x=>$('p-'+x).hidden=x!==p);
+ document.querySelectorAll('.links a').forEach(a=>a.classList.toggle('on',a.dataset.p===p));window.scrollTo(0,0);
+ if(p==='analytics')drawAnalytics();if(p==='forecast')drawForecast();if(p==='assistant')initChat();if(p==='air')renderGreen();if(p==='login')drawLogin()}
+addEventListener('hashchange',route);
+
+/* ---------- toasts & popup ---------- */
+function toast(t,ms=9000){const d=document.createElement('div');d.className='toast';d.textContent=t;$('toasts').appendChild(d);setTimeout(()=>d.remove(),ms)}
+let popT;function showPop({title,text,secs,btns}){clearInterval(popT);$('pt').textContent=title;$('px').textContent=text;$('pb').innerHTML='';
+ btns.forEach(b=>{const e=document.createElement('button');e.textContent=b.t;if(b.s)e.className='s';e.onclick=()=>{closePop();b.fn&&b.fn()};$('pb').appendChild(e)});
+ let left=secs;const r=$('pr');r.style.transition='none';r.style.strokeDashoffset=0;$('pn').textContent=left;$('pop').classList.add('on');
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{r.style.transition=`stroke-dashoffset ${secs}s linear`;r.style.strokeDashoffset=239}));
+ popT=setInterval(()=>{left--;$('pn').textContent=left;if(left<=0)closePop()},1000)}
+function closePop(){clearInterval(popT);$('pop').classList.remove('on')}
+function remind(min){toast(`⏰ Reminder set — we’ll nudge you in ${min} min.`);setTimeout(()=>showPop({title:'Time to re-check your air',text:`It has been ${min} minutes since you asked for a reminder.`,secs:20,btns:[{t:'Check air now',fn:()=>location.hash='#air'},{t:'Dismiss',s:1}]}),min*60000)}
+function welcome(){showPop({title:'A quick air check?',text:'This window closes by itself. Want a reminder to re-check the air later?',secs:15,btns:[{t:'Close',s:1},{t:'Remind me in 5 min',fn:()=>remind(5)},{t:'In 15 min',s:1,fn:()=>remind(15)}]})}
+
+/* ---------- area, config, rules drawer ---------- */
+function setArea(a){S.area=a;store.set('area',a);if(S.cur)run(false);else renderGreen()}
+async function loadConfig(){const d=await api('/api/config');S.levels=d.levels;S.cfg=d.cfg;drawRules()}
+function drawer(on){$('drawer').classList.toggle('on',on);$('veil').classList.toggle('on',on)}
+function drawRules(){const L=S.levels,c=S.cfg,o=L.map((l,i)=>`<option value="${i}">${l[0]}</option>`).join('');
+ $('rules').innerHTML=L.map((l,i)=>`<div class="rl"><i style="background:${l[2]}"></i><span>${l[0]}</span><span class="num">${l[1]}${L[i+1]?'–'+L[i+1][1]:'+'}%</span></div>`).join('')+
+ `<p class="mu" style="margin-top:14px;font-size:.92rem">People can live up to <b>${L[c.maxLivableLevel][0]}</b> air. If the <b>${L[c.closureTriggerLevel][0]}</b> zone reaches more than <b>${c.closureRadiusLimit} m</b>, the industry should be closed; otherwise you get instructions such as “reduce your CO₂ rate”.</p>
+ <h3 style="margin:22px 0 10px;font-size:1.1rem">Adjust the rules</h3><div class="g">${L.map((l,i)=>i?`<div><label>${l[0]} from %</label><input class="lvin" data-i="${i}" type="number" value="${l[1]}"></div>`:'').join('')}</div>
+ <div class="g" style="margin-top:12px"><div><label>Dispersion length (m)</label><input id="c_L" type="number" value="${c.dispersionLength}"></div><div><label>Sensitivity (lower = stricter)</label><input id="c_s" type="number" step=".1" value="${c.sensitivity}"></div>
+ <div><label>Max livable level</label><select id="c_live">${o}</select></div><div><label>Closure trigger level</label><select id="c_trig">${o}</select></div><div><label>Closure radius limit (m)</label><input id="c_lim" type="number" value="${c.closureRadiusLimit}"></div></div>
+ <div class="row"><button onclick="saveConfig()">Save rules</button></div>`;$('c_live').value=c.maxLivableLevel;$('c_trig').value=c.closureTriggerLevel}
+async function saveConfig(){const cfg={dispersionLength:+$('c_L').value,sensitivity:+$('c_s').value||1,maxLivableLevel:+$('c_live').value,closureTriggerLevel:+$('c_trig').value,closureRadiusLimit:+$('c_lim').value};
+ const levels=S.levels.map(l=>[...l]);document.querySelectorAll('.lvin').forEach(i=>levels[+i.dataset.i][1]=+i.value);
+ const d=await api('/api/config',{method:'POST',body:JSON.stringify({levels,cfg})});S.levels=d.levels;S.cfg=d.cfg;drawRules();toast('Rules saved.');if(S.cur)run(false)}
+
+/* ---------- air quality ---------- */
+function demo(){const d={co2:.09,no2:.0009,so2:.0012,hg:.000004,co:.002};GASES.forEach(k=>$('in_'+k).value=d[k])}
+function run(save){const input={};GASES.forEach(k=>input[k]=+$('in_'+k).value||0);
+ return api('/api/predict',{method:'POST',body:JSON.stringify({...input,area:S.area})}).then(async r=>{S.cur={input,r};renderAir(r);
+  if(save){try{await api('/api/history',{method:'POST',body:JSON.stringify({area:S.area,input,hazard:r.hazardPercent,level:r.levelName})});await loadHist()}catch(e){}renderGreen();suggestToast(r)}}).catch(e=>toast('⚠ '+e.message))}
+function suggestToast(r){const s=r.suggestions[0];toast(r.mustClose?'⛔ Suggestion: this industry should be closed — its hazardous zone is beyond the limit.':s?`💡 Suggestion: reduce ${s.label} by ${s.cutPercent}% first — it is the biggest contributor.`:'✅ Air is within the safe profile. Keep monitoring.')}
+function renderAir(r){const L=S.levels,c=S.cfg;
+ $('result').innerHTML=`<h3>Result</h3><div class="big num" style="color:${r.levelColor};margin-top:12px">${r.hazardPercent.toFixed(1)}%</div><p style="margin:10px 0 14px"><span class="pill" style="background:${r.levelColor}">${r.levelName}</span> <small style="text-transform:capitalize">· ${r.area} area</small></p>
+ ${r.perGas.map(g=>`<div class="gl"><span>${g.label}</span><span class="num">${g.score.toFixed(0)}%</span></div><div class="bar"><i style="width:${g.score}%;background:${lvCol(g.score)}"></i></div>`).join('')}
+ <p style="font-size:.92rem">Unsafe zone (worse than <b>${L[c.maxLivableLevel][0]}</b>): <b class="num">${r.unsafeRadius.toFixed(0)} m</b><br>${L[c.closureTriggerLevel][0]} zone: <b class="num">${r.closureRadius.toFixed(0)} m</b> <small>(limit ${c.closureRadiusLimit} m)</small></p>`;
+ drawMap(r);let a='';
+ if(r.mustClose)a=`<div class="alert" style="background:#7f1d1d">⛔ Close the industry. ${L[c.closureTriggerLevel][0]} air reaches ${r.closureRadius.toFixed(0)} m, beyond the ${c.closureRadiusLimit} m limit.</div>`;
+ else if(r.unsafeRadius<=0)a=`<div class="alert" style="background:#16a34a">✅ Safe. Air stays at “${L[c.maxLivableLevel][0]}” or better outside the plant — people can live nearby.</div>`;
+ else a=`<div class="alert" style="background:${L[Math.min(c.maxLivableLevel+1,L.length-1)][2]}">⚠ Air is worse than “${L[c.maxLivableLevel][0]}” up to ${r.unsafeRadius.toFixed(0)} m. No housing inside this radius; cut emissions:</div>`;
+ if(!r.mustClose)a+=r.suggestions.length?`<ul>${r.suggestions.map(s=>`<li>Reduce your <b>${s.label}</b> rate by <b>${s.cutPercent}%</b> (to ≤ ${f(s.target)} %).</li>`).join('')}</ul>`:'<p style="margin-top:10px">Keep monitoring emissions regularly.</p>';
+ $('advice').innerHTML=a;renderMask(r);renderTime(r);renderGreen()}
+function drawMap(r){const rs=r.radii,c=S.cfg,R=Math.max(rs[1],c.closureRadiusLimit,rs[c.closureTriggerLevel]||0,50)*1.05,k=140/R;
+ let s=`<circle cx="150" cy="150" r="145" fill="${S.levels[0][2]}" opacity=".22"/>`+S.levels.map((l,j)=>j&&rs[j]>0?`<circle cx="150" cy="150" r="${rs[j]*k}" fill="${l[2]}" opacity=".9"/>`:'').join('');
+ s+=`<circle cx="150" cy="150" r="${c.closureRadiusLimit*k}" fill="none" stroke="currentColor" stroke-dasharray="4 4" opacity=".6"/><text x="150" y="${Math.max(12,150-c.closureRadiusLimit*k-3)}" text-anchor="middle" class="ax">${c.closureRadiusLimit} m limit</text><circle cx="150" cy="150" r="4" fill="#fff" stroke="#000"/>`;
+ $('map').innerHTML=`<svg viewBox="0 0 300 300" style="max-width:300px;width:100%">${s}</svg>`;
+ $('legend').innerHTML=S.levels.map((l,j)=>`<div><span style="display:inline-block;width:11px;height:11px;border-radius:3px;background:${l[2]};margin-right:7px"></span>${l[0]}${j?` <span class="mu num">— up to ${rs[j].toFixed(0)} m</span>`:' <span class="mu">— beyond the outer ring</span>'}</div>`).join('')}
+function renderMask(r){const i=r.levelIndex,hi=r.perGas.filter(g=>g.score>=40).map(g=>g.label);let t,d;
+ if(i<=1){t='No mask needed';d='Air is clean enough. Sensitive people (asthma, elderly, children) may still prefer a light cloth mask near the plant.'}
+ else if(i===2){t='Surgical or cloth mask';d='Recommended for sensitive people. Choose a snug fit over the nose and chin.'}
+ else if(i<=4){t='N95 / FFP2 respirator';d='Fine-particle protection. Fit it tightly, with no gaps, and replace it when breathing gets harder.'}
+ else{t='FFP3 / P100 respirator';d='Highest particle protection — and avoid being outdoors if possible.'}
+ const gas=hi.length&&i>=2?`<p style="margin-top:10px;font-size:.9rem"><b>Gas warning:</b> ${hi.join(', ')} ${hi.length>1?'are':'is'} elevated. Particle masks do not filter gases; use a half-mask respirator with cartridges rated for them. No ordinary mask stops CO or mercury vapour — keep away from the source.</p>`:'';
+ $('mask').innerHTML=`<div class="v" style="color:var(--ink)">${t}</div><p style="font-size:.92rem">${d}</p>${gas}`}
+function renderTime(r){const i=r.levelIndex,T=['No limit — enjoy the day','Up to 6 hours','About 3 hours','About 1 hour','Up to 30 minutes','Up to 15 minutes, essentials only','Under 5 minutes — stay indoors','Stay indoors, seal windows'];
+ $('time').innerHTML=`<div class="v" style="color:var(--ink)">${T[Math.min(i,7)]}</div><div class="seg">${T.map((_,j)=>`<i style="${j<=i?'background:'+r.levelColor:''}"></i>`).join('')}</div><p style="font-size:.9rem">Children, older adults and people with asthma or heart conditions should halve this. General guidance, not medical advice.</p>`}
+function streak(){const set=new Set(S.hist.map(h=>dk(h.t)));const d=new Date();let c=0;if(!set.has(dk(d)))d.setDate(d.getDate()-1);while(set.has(dk(d))){c++;d.setDate(d.getDate()-1)}return c}
+function renderGreen(){const n=streak(),set=new Set(S.hist.map(h=>dk(h.t))),dots=[...Array(7)].map((_,k)=>{const d=new Date();d.setDate(d.getDate()-6+k);return `<i class="${set.has(dk(d))?'on':''}"></i>`}).join('');
+ const need=S.cur?Math.min(60,Math.round(GBASE[S.area]+S.cur.r.hazardPercent*.3)):null;
+ $('green').innerHTML=`<div class="streak"><b class="num">${n}</b><span>day streak 🔥</span></div><div class="dots" title="Last 7 days">${dots}</div>
+ ${need!==null?`<div class="gl"><span>Green cover needed</span><span class="num"><b>${need}%</b> of the area</span></div><div class="bar"><i style="width:${need/60*100}%;background:var(--ac)"></i></div><p style="font-size:.85rem" class="mu">Planning estimate for a ${S.area} area at ${S.cur.r.hazardPercent.toFixed(0)}% hazard — confirm with a local expert.</p>`:'<p class="mu" style="font-size:.9rem">Analyse the air to see how much green cover this area needs.</p>'}`}
+
+/* ---------- history, analytics, forecast ---------- */
+async function loadHist(){try{S.hist=await api('/api/history')}catch(e){S.hist=[]}}
+function daily(){const m=new Map();S.hist.forEach(h=>{const k=dk(h.t);if(!m.has(k))m.set(k,{t:h.t,v:[]});m.get(k).v.push(h.hazard)});return [...m.values()].map(d=>({t:d.t,label:fd(d.t),y:avg(d.v)}))}
+function chart(pts,fc){const W=640,H=240,L=34,R=12,T=12,B=28,n=pts.length+(fc?fc.length:0),X=i=>L+i*(W-L-R)/Math.max(1,n-1),Y=v=>T+(1-v/100)*(H-T-B);
+ let s=[0,25,50,75,100].map(v=>`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--bd)"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end" class="ax">${v}</text>`).join('');
+ const line=a=>a.map((p,i)=>(i?'L':'M')+X(p.i).toFixed(1)+' '+Y(p.y).toFixed(1)).join(''),hp=pts.map((p,i)=>({i,y:p.y}));
+ if(fc&&fc.length){const up=fc.map((p,i)=>({i:pts.length+i,y:Math.min(100,p.hi)})),lo=fc.map((p,i)=>({i:pts.length+i,y:Math.max(0,p.lo)})).reverse();
+  s+=`<path d="${line(up)+line(lo).replace('M','L')}Z" fill="var(--ac)" opacity=".13"/><path d="${line([hp[hp.length-1],...fc.map((p,i)=>({i:pts.length+i,y:p.y}))])}" fill="none" stroke="var(--ac)" stroke-width="2.5" stroke-dasharray="6 5"/>`}
+ s+=`<path d="${line(hp)}" fill="none" stroke="var(--ac)" stroke-width="2.5"/>`+hp.map(p=>`<circle cx="${X(p.i)}" cy="${Y(p.y)}" r="3.5" fill="var(--card)" stroke="var(--ac)" stroke-width="2"/>`).join('');
+ const labs=[...pts.map(p=>p.label),...(fc||[]).map(p=>p.label)],st=Math.ceil(labs.length/8);s+=labs.map((t,i)=>i%st?'':`<text x="${X(i)}" y="${H-8}" text-anchor="middle" class="ax">${t}</text>`).join('');
+ return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Hazard percentage over time" style="width:100%">${s}</svg>`}
+async function drawAnalytics(){await loadHist();const h=S.hist,box=$('an');
+ if(!h.length){box.innerHTML=`<div class="card empty"><h3>No results saved yet</h3><p>Analyse the air once and it will appear here.</p><a href="#air"><button>Analyse air</button></a></div>`;return}
+ const hz=h.map(x=>x.hazard),last=h[h.length-1],m=GASES.map(k=>[k,avg(h.map(x=>+x.input[k]||0))]);
+ box.innerHTML=`<div class="kpis"><div class="card kpi"><small>Readings</small><b class="num">${h.length}</b></div><div class="card kpi"><small>Average hazard</small><b class="num">${avg(hz).toFixed(1)}%</b></div><div class="card kpi"><small>Peak</small><b class="num">${Math.max(...hz).toFixed(1)}%</b></div><div class="card kpi"><small>Latest</small><b class="num" style="color:${lvCol(last.hazard)}">${last.hazard.toFixed(1)}%</b></div></div>
+ <div class="card" style="margin-top:16px"><h3 style="margin-bottom:10px">Hazard over time</h3>${chart(h.slice(-30).map(x=>({label:fd(x.t),y:x.hazard})))}</div>
+ <div class="grid2"><div class="card"><h3 style="margin-bottom:12px">Average emission per gas</h3>${m.map(([k,v])=>`<div class="gl"><span>${LABEL[k]}</span><span class="num">${f(v)} %</span></div><div class="bar"><i style="width:${Math.min(100,v/Math.max(...m.map(a=>a[1]))*100)}%;background:var(--ac)"></i></div>`).join('')}</div>
+ <div class="card sc"><h3 style="margin-bottom:8px">Recent results</h3><table><tr><th>Date</th><th>Area</th><th>Hazard</th><th>Level</th></tr>${h.slice(-8).reverse().map(x=>`<tr><td>${new Date(x.t).toLocaleString(undefined,{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</td><td style="text-transform:capitalize">${x.area}</td><td class="num">${x.hazard.toFixed(1)}%</td><td>${x.level}</td></tr>`).join('')}</table></div></div>
+ <div class="row"><button class="s" onclick="clearHist()">Clear history</button></div>`}
+async function clearHist(){if(!confirm('Delete all saved results?'))return;await api('/api/history',{method:'DELETE'});await loadHist();drawAnalytics();renderGreen()}
+async function loadSample(){const st=(await api('/api/stats')).stats,Z=[.6,1,.9,1.4,1.3,1.8,1.7,2.2,2.1];toast('Creating sample history…');
+ for(let i=0;i<Z.length;i++){const input={};st.forEach(s=>input[s.gas]=s.mean+Z[i]*s.std);const r=await api('/api/predict',{method:'POST',body:JSON.stringify({...input,area:S.area})});
+  const t=new Date();t.setDate(t.getDate()-(Z.length-i));await api('/api/history',{method:'POST',body:JSON.stringify({area:S.area,input,hazard:r.hazardPercent,level:r.levelName,t:t.toISOString()})})}
+ await loadHist();drawForecast();renderGreen()}
+async function drawForecast(){await loadHist();const d=daily(),box=$('fc');
+ if(d.length<3){box.innerHTML=`<div class="empty"><h3>More history needed</h3><p>The forecast learns from your previous results, so it needs readings from at least 3 different days. You have ${d.length}.</p><button onclick="loadSample()">Load sample history</button></div>`;return}
+ const p=d.slice(-10),n=p.length,mx=(n-1)/2,my=avg(p.map(q=>q.y));let sxx=0,sxy=0;p.forEach((q,i)=>{sxx+=(i-mx)**2;sxy+=(i-mx)*(q.y-my)});const b=sxy/sxx,a=my-b*mx;
+ const rmse=Math.sqrt(avg(p.map((q,i)=>(q.y-(a+b*i))**2))),last=new Date(p[n-1].t);
+ const fc=[...Array(7)].map((_,k)=>{const y=Math.max(0,Math.min(100,a+b*(n+k))),e=rmse*(1+.2*k)+2,dt=new Date(last);dt.setDate(dt.getDate()+k+1);return{y,lo:y-e,hi:y+e,label:fd(dt),dt}});
+ const trend=b>.8?['rising','Air quality is getting worse']:b<-.8?['falling','Air quality is improving']:['steady','Air quality is holding steady'],worst=fc.reduce((x,y)=>y.y>x.y?y:x);
+ const bad=lvIdx(worst.y)>S.cfg.maxLivableLevel;
+ box.innerHTML=`<p class="eyebrow">Trend · ${trend[0]}</p><h3 style="font-size:1.7rem">${trend[1]}.</h3><p class="mu" style="margin:8px 0 14px">${bad?`By ${worst.label} the forecast reaches “${S.levels[lvIdx(worst.y)][0]}” — above the livable limit. Start reducing emissions now.`:'The forecast stays within the livable range.'}</p>${chart(p.map(q=>({label:q.label,y:q.y})),fc)}
+ <div class="days">${fc.map(x=>`<div class="day"><small>${x.dt.toLocaleDateString(undefined,{weekday:'short',day:'numeric'})}</small><b class="num" style="color:${lvCol(x.y)}">${x.y.toFixed(0)}%</b><small>${S.levels[lvIdx(x.y)][0]}</small></div>`).join('')}</div>
+ <p class="mu" style="margin-top:14px;font-size:.85rem">Solid line: your daily averages. Dashed line and shaded band: projected trend and uncertainty, which grows the further ahead it looks.</p>`}
+
+/* ---------- assistant ---------- */
+let chatHist=[],chatInit=false;
+function add(role,t){const d=document.createElement('div');d.className='m '+(role==='user'?'u':'a');d.textContent=t;$('msgs').appendChild(d);$('msgs').scrollTop=1e9;return d}
+function initChat(){if(chatInit)return;chatInit=true;add('a','Hello! Analyse an industry on the Air Quality page, then ask me why the hazard is high, what to cut first, or whether people can live nearby.')}
+async function ask(q){const i=$('cin'),text=(q||i.value).trim();if(!text)return;i.value='';add('user',text);const w=add('a','…');
+ const input=S.cur?S.cur.input:Object.fromEntries(GASES.map(k=>[k,+$('in_'+k).value||0]));
+ try{const r=await api('/api/assistant',{method:'POST',body:JSON.stringify({message:text,input,area:S.area,history:chatHist})});w.textContent=r.reply;chatHist.push({role:'user',content:text},{role:'assistant',content:r.reply})}
+ catch(e){w.textContent='Sorry, the assistant is unavailable right now.'}}
+
+/* ---------- login ---------- */
+let mode='in';
+function authMode(m){mode=m;$('t-in').classList.toggle('on',m==='in');$('t-up').classList.toggle('on',m==='up');$('lb').textContent=m==='in'?'Sign in':'Create account';$('lp').autocomplete=m==='in'?'current-password':'new-password';$('le').textContent=''}
+function drawLogin(){const out=!!S.user;$('lt').textContent=out?`Hi, ${S.user}`:'Welcome back';document.querySelector('#p-login .card').innerHTML=out?`<p>You are signed in. Your history is saved to your account.</p><div class="row"><button onclick="logout()">Log out</button></div>`:document.querySelector('#p-login .card').innerHTML}
+async function auth(){try{const d=await api(mode==='in'?'/api/login':'/api/register',{method:'POST',body:JSON.stringify({username:$('lu').value.trim(),password:$('lp').value,guest})});
+ S.token=d.token;S.user=d.username;store.set('token',d.token);store.set('user',d.username);navUser();await loadHist();location.hash='#air';toast('Signed in as '+d.username)}catch(e){$('le').textContent=e.message}}
+function logout(){S.token=S.user=null;store.del('token');store.del('user');location.reload()}
+function navUser(){$('loginLink').textContent=S.user||'Login'}
+
+/* ---------- start ---------- */
+$('inputs').innerHTML=GASES.map(k=>`<div><label for="in_${k}">${LABEL[k]} (%)</label><input id="in_${k}" type="number" step="any" value="0"></div>`).join('');
+$('area').value=S.area;navUser();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
+(async()=>{await loadConfig();await loadHist();route();setTimeout(welcome,700)})();
+</script></body></html>

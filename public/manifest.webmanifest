@@ -1,0 +1,17 @@
+{
+  "name": "AirGuard AI",
+  "short_name": "AirGuard",
+  "description": "Industrial air hazard predictor",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0f1714",
+  "theme_color": "#0f766e",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
